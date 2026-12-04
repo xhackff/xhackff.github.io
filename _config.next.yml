@@ -1,0 +1,10 @@
+# NexT 站点级覆盖配置（随仓库提交，避免 CI 重装依赖后被还原）
+# 主题方案：Gemini
+scheme: Gemini
+
+# 暗色模式
+darkmode: true
+
+# 注入站点自定义样式（黑绿终端风，见 source/_data/styles.styl）
+custom_file_path:
+  style: source/_data/styles.styl
