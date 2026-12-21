@@ -87,6 +87,17 @@ updated_option: 'mtime'
 per_page: 0
 pagination_dir: page
 
+# 文章字数与阅读时长统计（构建期静态计算，不依赖后端）
+symbols_count_time:
+  symbols: true
+  time: true
+  total_symbols: true
+  total_time: true
+  exclude_codeblock: false
+  awl: 2
+  wpm: 300
+  suffix: 分钟
+
 # Include / Exclude file(s)
 ## include:/exclude: options only apply to the 'source/' folder
 include:

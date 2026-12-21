@@ -51,7 +51,14 @@ addtoany:
     - kuaishou
     - toutiao
 
-# 浏览量 / 访客统计（不依赖本站后端；评论数与点赞反应仍需 Waline）
+# 字数 / 阅读时长展示项
+symbols_count_time:
+  separated_meta: true
+  item_text_total: false
+  awl: 2
+  wpm: 300
+
+# 浏览量 / 访客统计（不依赖本站后端；评论数与点赞反应仍需后端服务）
 busuanzi_count:
   enable: true
   total_visitors: true
