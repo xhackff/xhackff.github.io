@@ -75,7 +75,7 @@ comments: false
     </div>
   </div>
 
-  <div class="site-reward-modal compact" id="alipay-reward-modal" aria-hidden="true">
+  <div class="site-reward-modal compact reward-qr-popover no-lock" id="alipay-reward-modal" aria-hidden="true">
     <div class="site-reward-mask" data-modal-close></div>
     <div class="site-reward-panel" role="dialog" aria-modal="true" aria-labelledby="alipay-reward-title">
       <button type="button" class="site-reward-close" data-modal-close aria-label="关闭支付宝收款码弹窗">×</button>
@@ -90,7 +90,7 @@ comments: false
     </div>
   </div>
 
-  <div class="site-reward-modal compact" id="wechat-pay-reward-modal" aria-hidden="true">
+  <div class="site-reward-modal compact reward-qr-popover no-lock" id="wechat-pay-reward-modal" aria-hidden="true">
     <div class="site-reward-mask" data-modal-close></div>
     <div class="site-reward-panel" role="dialog" aria-modal="true" aria-labelledby="wechat-pay-title">
       <button type="button" class="site-reward-close" data-modal-close aria-label="关闭微信支付收款码弹窗">×</button>
