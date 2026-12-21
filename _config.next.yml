@@ -41,17 +41,24 @@ social_icons:
   icons_only: false
   transition: false
 
-# 文章分享入口（AddToAny）
+# 文章分享入口：点击按钮复制文章短链接，并显示复制提示
 addtoany:
   enable: true
   buttons:
-    - facebook
-    - twitter
-    - reddit
-    - whatsapp
-    - telegram
-    - email
+    - qq
+    - wechat
+    - douyin
+    - kuaishou
+    - toutiao
 
-# 注入站点自定义样式（黑绿终端风，见 source/_data/styles.styl）
+# 浏览量 / 访客统计（不依赖本站后端；评论数与点赞反应仍需 Waline）
+busuanzi_count:
+  enable: true
+  total_visitors: true
+  total_views: true
+  post_views: true
+
+# 注入站点自定义样式与脚本
 custom_file_path:
+  bodyEnd: source/_data/body-end.njk
   style: source/_data/styles.styl

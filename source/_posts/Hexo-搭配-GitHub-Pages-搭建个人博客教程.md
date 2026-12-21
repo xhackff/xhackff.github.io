@@ -6,6 +6,8 @@ tags:
   - GitHub Pages
   - 博客
   - 教程
+categories:
+  - 技术指南
 date: 2026-12-03 22:25:00
 ---
 

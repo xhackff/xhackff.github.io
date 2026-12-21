@@ -2,7 +2,7 @@
 title: 标签
 slug: tags01
 date: 2026-12-21 22:43:00
-layout: page
+type: tags
 comments: false
 ---
 

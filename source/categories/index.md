@@ -2,7 +2,7 @@
 title: 分类
 slug: categ01
 date: 2026-12-21 22:42:00
-layout: page
+type: categories
 comments: false
 ---
 

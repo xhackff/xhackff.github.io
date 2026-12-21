@@ -6,11 +6,17 @@ layout: page
 comments: false
 ---
 
-## 关于本站
+<nav class="about-nav" aria-label="本站页面导航">
+  <a href="#about-site">关于本站</a>
+  <a href="#contact">联系方式</a>
+  <a href="#reward">打赏支持</a>
+</nav>
+
+<h2 id="about-site" class="about-section">关于本站</h2>
 
 这里记录技术笔记、文化随笔、阅读指南与平行世界连载。首页按时间展示文章列表；分类、标签和归档可以从顶部导航进入，按主题查找对应内容。
 
-## 联系方式
+<h2 id="contact" class="about-section">联系方式</h2>
 
 | 平台 | 账号 / 链接 |
 | --- | --- |
@@ -21,14 +27,14 @@ comments: false
 | GitHub | [xhackff](https://github.com/xhackff) |
 
 <div class="site-reward contact-wechat">
-  <button type="button" class="site-reward-open" aria-controls="wechat-friend-modal" aria-expanded="false">
+  <button type="button" class="site-reward-open" data-modal-open="wechat-friend-modal" aria-controls="wechat-friend-modal" aria-expanded="false">
     <i class="fab fa-weixin" aria-hidden="true"></i> 微信加好友
   </button>
 
-  <div class="site-reward-modal" id="wechat-friend-modal" aria-hidden="true">
-    <div class="site-reward-mask" data-reward-close></div>
+  <div class="site-reward-modal compact" id="wechat-friend-modal" aria-hidden="true">
+    <div class="site-reward-mask" data-modal-close></div>
     <div class="site-reward-panel" role="dialog" aria-modal="true" aria-labelledby="wechat-friend-title">
-      <button type="button" class="site-reward-close" data-reward-close aria-label="关闭微信好友二维码弹窗">×</button>
+      <button type="button" class="site-reward-close" data-modal-close aria-label="关闭微信好友二维码弹窗">×</button>
       <h3 id="wechat-friend-title">微信加好友</h3>
       <div class="site-reward-qrs">
         <figure>
@@ -40,61 +46,94 @@ comments: false
   </div>
 </div>
 
-## 打赏支持
+<h2 id="reward" class="about-section">打赏支持</h2>
 
-如果文章对你有帮助，可以点击按钮查看收款码。二维码保持完整显示，不做拉伸裁切；页面仅展示收款码，不存放支付密码或账号密钥。
+如果文章对你有帮助，可以点击“赞赏支持”，再选择支付宝或微信支付查看对应收款码。二维码保持完整显示，不做拉伸裁切；页面仅展示收款码，不存放支付密码或账号密钥。
 
 <div class="site-reward">
-  <button type="button" class="site-reward-open" aria-controls="site-reward-modal" aria-expanded="false">
+  <button type="button" class="site-reward-open" data-modal-open="reward-hub-modal" aria-controls="reward-hub-modal" aria-expanded="false">
     <i class="fa fa-heart" aria-hidden="true"></i> 赞赏支持
   </button>
 
-  <div class="site-reward-modal" id="site-reward-modal" aria-hidden="true">
-    <div class="site-reward-mask" data-reward-close></div>
-    <div class="site-reward-panel" role="dialog" aria-modal="true" aria-labelledby="site-reward-title">
-      <button type="button" class="site-reward-close" data-reward-close aria-label="关闭赞赏弹窗">×</button>
-      <h3 id="site-reward-title">赞赏支持</h3>
+  <div class="site-reward-modal" id="reward-hub-modal" aria-hidden="true">
+    <div class="site-reward-mask" data-modal-close></div>
+    <div class="site-reward-panel" role="dialog" aria-modal="true" aria-labelledby="reward-hub-title">
+      <button type="button" class="site-reward-close" data-modal-close aria-label="关闭赞赏弹窗">×</button>
+      <h3 id="reward-hub-title">赞赏支持</h3>
+      <div class="reward-choice-grid">
+        <button type="button" class="site-reward-open" data-modal-open="alipay-reward-modal">支付宝收款码</button>
+        <button type="button" class="site-reward-open" data-modal-open="wechat-pay-reward-modal">微信支付收款码</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="site-reward-modal compact" id="alipay-reward-modal" aria-hidden="true">
+    <div class="site-reward-mask" data-modal-close></div>
+    <div class="site-reward-panel" role="dialog" aria-modal="true" aria-labelledby="alipay-reward-title">
+      <button type="button" class="site-reward-close" data-modal-close aria-label="关闭支付宝收款码弹窗">×</button>
+      <h3 id="alipay-reward-title">支付宝收款码</h3>
       <div class="site-reward-qrs">
         <figure>
           <img src="/images/alipay-qr.jpg" alt="支付宝收款码">
           <figcaption>支付宝</figcaption>
         </figure>
+      </div>
+      <button type="button" class="reward-back" data-modal-open="reward-hub-modal">返回选择支付方式</button>
+    </div>
+  </div>
+
+  <div class="site-reward-modal compact" id="wechat-pay-reward-modal" aria-hidden="true">
+    <div class="site-reward-mask" data-modal-close></div>
+    <div class="site-reward-panel" role="dialog" aria-modal="true" aria-labelledby="wechat-pay-title">
+      <button type="button" class="site-reward-close" data-modal-close aria-label="关闭微信支付收款码弹窗">×</button>
+      <h3 id="wechat-pay-title">微信支付收款码</h3>
+      <div class="site-reward-qrs">
         <figure>
           <img src="/images/wechat-qr.jpg" alt="微信支付收款码">
           <figcaption>微信支付</figcaption>
         </figure>
       </div>
+      <button type="button" class="reward-back" data-modal-open="reward-hub-modal">返回选择支付方式</button>
     </div>
   </div>
 </div>
 
 <script>
 (function () {
-  document.querySelectorAll('.site-reward').forEach(function (entry) {
-    var modal = entry.querySelector('.site-reward-modal');
-    var openBtn = entry.querySelector('.site-reward-open');
-    var closeEls = entry.querySelectorAll('[data-reward-close]');
-    if (!modal || !openBtn) return;
+  var modals = Array.prototype.slice.call(document.querySelectorAll('.site-reward-modal'));
 
-    function openModal() {
-      modal.classList.add('active');
-      modal.setAttribute('aria-hidden', 'false');
-      openBtn.setAttribute('aria-expanded', 'true');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeModal() {
-      modal.classList.remove('active');
-      modal.setAttribute('aria-hidden', 'true');
-      openBtn.setAttribute('aria-expanded', 'false');
+  function closeModal(modal) {
+    if (!modal) return;
+    modal.classList.remove('active');
+    modal.setAttribute('aria-hidden', 'true');
+    if (!modals.some(function (item) { return item.classList.contains('active'); })) {
       document.body.style.overflow = '';
     }
+  }
 
-    openBtn.addEventListener('click', openModal);
-    closeEls.forEach(function (el) { el.addEventListener('click', closeModal); });
-    document.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape' && modal.classList.contains('active')) closeModal();
+  function openModal(id) {
+    var modal = document.getElementById(id);
+    if (!modal) return;
+    modals.forEach(closeModal);
+    modal.classList.add('active');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  document.querySelectorAll('[data-modal-open]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      openModal(button.dataset.modalOpen);
     });
+  });
+
+  document.querySelectorAll('[data-modal-close]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      closeModal(button.closest('.site-reward-modal'));
+    });
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') modals.forEach(closeModal);
   });
 })();
 </script>
