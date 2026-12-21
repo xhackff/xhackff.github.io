@@ -302,8 +302,9 @@ table
 .share-domestic:active
   transform: scale(0.94);
 
-.site-reward-panel.compact
+.compact .site-reward-panel
   flex: 0 0 auto;
+  box-sizing: border-box;
   width: 100%;
   max-width: 252px;
   padding: 20px 16px 18px;
@@ -344,7 +345,9 @@ table
   inset: auto;
   z-index: 900;
   display: none;
-  margin: 0 0 2px;
+  align-items: stretch;
+  justify-content: stretch;
+  margin: 0 auto 2px;
   padding: 0;
 
 .site-reward-modal.reward-hub-popover
@@ -472,15 +475,16 @@ table
   .site-reward-modal
     padding: 12px
 
-  .site-reward-panel.compact
+  .compact .site-reward-panel
     width: 100%
 
-  .site-reward-panel.compact
+  .compact .site-reward-panel
     padding: 18px 14px 16px
 
   .compact .site-reward-qrs figure,
   .compact .site-reward-qrs img
     width: min(150px, 58vw)
+    max-width: 150px
 
   .social-like
     display: flex

@@ -147,6 +147,17 @@ comments: false
     });
   });
 
+  document.addEventListener('click', function (event) {
+    modals.forEach(function (modal) {
+      if (!modal.classList.contains('active')) return;
+      if (!modal.classList.contains('reward-hub-popover') && !modal.classList.contains('reward-qr-popover')) return;
+      var opener = document.querySelector('[data-modal-open="' + modal.id + '"]');
+      if (!modal.contains(event.target) && !(opener && opener.contains(event.target))) {
+        closeModal(modal);
+      }
+    });
+  });
+
   document.addEventListener('keydown', function (event) {
     if (event.key === 'Escape') modals.forEach(closeModal);
   });
