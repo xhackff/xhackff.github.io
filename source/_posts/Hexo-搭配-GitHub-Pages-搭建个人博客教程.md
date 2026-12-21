@@ -1,13 +1,19 @@
 ---
 title: Hexo 搭配 GitHub Pages 搭建个人博客教程
 slug: 5dd333
+tags:
+  - Hexo
+  - GitHub Pages
+  - 博客
+  - 教程
 date: 2026-12-03 22:25:00
-tags: [Hexo, GitHub Pages, 博客, 教程]
 ---
 
 # Hexo 搭配 GitHub Pages 搭建个人博客教程
 
 这篇文章用来验证博客发布链路：本地写 Markdown → 生成静态页面 → 推送到 GitHub → Actions 自动构建并上线。
+
+<!-- more -->
 
 ## 一、方案概览
 

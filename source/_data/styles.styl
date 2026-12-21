@@ -35,3 +35,45 @@ code, pre, .highlight
 ::selection
   background: #1f3a28;
   color: #39ff88;
+
+.header
+  background:
+    linear-gradient(rgba(11, 15, 12, 0.68), rgba(11, 15, 12, 0.68)),
+    url(/images/header-banner.jpg) center 45% / cover no-repeat;
+  border-radius: 12px;
+  overflow: hidden;
+
+.site-brand-container
+  background: transparent;
+
+.site-meta .site-title,
+.site-meta .site-subtitle
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.65);
+
+.menu-item,
+.links-of-author-item,
+.post-button .btn,
+.a2a_kit a
+  transition: transform 0.22s ease, box-shadow 0.22s ease, color 0.22s ease, background-color 0.22s ease;
+
+.menu-item:hover,
+.links-of-author-item:hover,
+.post-button .btn:hover,
+.a2a_kit a:hover
+  transform: translateY(-2px) scale(1.04);
+
+.post-block
+  animation: post-card-in 0.36s ease both;
+
+@keyframes post-card-in
+  from
+    opacity: 0;
+    transform: translateY(10px);
+  to
+    opacity: 1;
+    transform: translateY(0);
+
+.btn,
+.a2a_kit a,
+.links-of-author-item a
+  border-radius: 10px;

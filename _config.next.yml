@@ -5,6 +5,53 @@ scheme: Gemini
 # 暗色模式
 darkmode: true
 
+# 顶部导航
+menu:
+  home: / || fa fa-home
+  about: /about/ || fa fa-user
+  categories: /categories/ || fa fa-layer-group
+  tags: /tags/ || fa fa-tags
+  archives: /archives/ || fa fa-archive
+
+menu_settings:
+  icons: true
+  badges: false
+
+# 侧边栏社交 / 联系入口
+social:
+  GitHub: https://github.com/xhackff || fab fa-github
+  Email: mailto:h.acker@qq.com || fa fa-envelope
+  QQ: "https://wpa.qq.com/msgrd?v=3&uin=464431062&site=qq&menu=yes || fa fa-comments"
+  Douyin: https://v.douyin.com/LMD-8Xl2k-E/ || fa fa-video-camera
+
+# 站点图标（favicon）与侧边栏头像路径
+favicon:
+  small: /images/favicon-16.png
+  medium: /images/favicon-32.png
+  apple_touch_icon: /images/apple-touch-icon.png
+  safari_pinned_tab: /images/avatar.jpg
+
+avatar:
+  url: /images/avatar.jpg
+  rounded: true
+  rotated: false
+
+social_icons:
+  enable: true
+  icons_only: false
+  transition: false
+
+# 文章分享入口（AddToAny）
+addtoany:
+  enable: true
+  buttons:
+    - facebook
+    - twitter
+    - reddit
+    - whatsapp
+    - telegram
+    - email
+
 # 注入站点自定义样式（黑绿终端风，见 source/_data/styles.styl）
 custom_file_path:
   style: source/_data/styles.styl

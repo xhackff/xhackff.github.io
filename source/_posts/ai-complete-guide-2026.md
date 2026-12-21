@@ -1,7 +1,6 @@
 ---
 title: 人工智能完全指南：从概念分级、技术原理到能力边界与前沿方向（小白到初级入门）
 slug: 7k2x9m
-date: 2026-12-21 12:00:00
 tags:
   - 人工智能
   - 大模型
@@ -9,6 +8,7 @@ tags:
   - 技术科普
 categories:
   - 技术指南
+date: 2026-12-21 12:00:00
 ---
 
 > **阅读说明**：本文面向完全没有技术背景的小白，以及刚入门、希望把概念体系补齐到初级水平的读者。全文尽量避免把结论说成"必然如此"，对存在争议或尚无共识的地方会单独标注。文中引用的经典论文、教材与机构报告统一编号列在文末"参考文献"一节，并附可信度自评，便于读者自行核验。文章的知识截止时间为 **2026 年 12 月**，AI 领域迭代很快，具体产品能力请以官方最新说明为准。
@@ -36,6 +36,8 @@ categories:
 ## 1. 先给结论：当前 AI 到底处于什么阶段
 
 在展开细节之前，先把最容易被短视频和营销话术搅混的判断摆出来，后面各章再逐一论证：
+
+<!-- more -->
 
 - **今天所有已经落地、被普通用户使用的 AI 系统，在学术分类上都属于"狭义人工智能"（ANI，Artificial Narrow Intelligence）**，也叫弱人工智能、窄人工智能。它们在被设计和训练的特定任务上表现优异，但并不具备人类那种可以跨领域自由迁移、持续从经验中学习、自主设定目标的通用认知能力。<RichMediaReference>["https://en.wikipedia.org/wiki/Artificial_general_intelligence","https://www.plattform-lernende-systeme.de/files/Downloads/Publikationen_EN/KI_Kompakt_EN/AI_ataglance_AGI_Plattform_Lernende_Systeme_2025.pdf"]</RichMediaReference>
 - **"通用人工智能"（AGI，Artificial General Intelligence）目前在学术界并没有公认、可操作的判定标准，也没有任何一个系统被学界普遍认定已经实现**。行业内部对"距离 AGI 还有多远"存在明显分歧，部分观点认为前沿模型已经接近或进入早期 AGI 形态，另一部分观点认为差距仍然很大。<RichMediaReference>["https://www.tandfonline.com/doi/pdf/10.1080/23738871.2025.2597194@10.1080/tfocoll.2026.0.issue-Governing-AI-Free-Society","https://arxiv.org/html/2510.18212v3"]</RichMediaReference>
