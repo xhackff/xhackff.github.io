@@ -20,7 +20,7 @@ comments: false
 
 | 平台 | 账号 / 链接 |
 | --- | --- |
-| 邮箱 | [h.acker@qq.com](mailto:h.acker@qq.com) |
+| 邮箱 | [h.acker@qq.com](https://mail.qq.com/cgi-bin/qm_share?t=qm_mailme&email=h.acker@qq.com&subject=%E6%9D%A5%E8%87%AA%E5%8D%9A%E5%AE%A2%E7%9A%84%E7%95%99%E8%A8%80&body=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E5%9C%A8%E5%8D%9A%E5%AE%A2%E4%B8%8A%E7%9C%8B%E5%88%B0%E4%BA%86%E4%BD%A0%E7%9A%84%E8%81%94%E7%B3%BB%E6%96%B9%E5%BC%8F%EF%BC%9A) |
 | QQ | [发起 QQ 临时会话](https://wpa.qq.com/msgrd?v=3&uin=464431062&site=qq&menu=yes)（账号：464431062） |
 | 微信 | x-i-w-e-i（点击下方“微信加好友”可扫码添加） |
 | 抖音 | [抖音主页](https://v.douyin.com/LMD-8Xl2k-E/) |
