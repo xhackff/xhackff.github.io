@@ -61,16 +61,13 @@ comments: false
 
 如果文章对你有帮助，可以点击“赞赏支持”，再选择支付宝或微信支付查看对应收款码。二维码保持完整显示，不做拉伸裁切；页面仅展示收款码，不存放支付密码或账号密钥。
 
-<div class="site-reward">
+<div class="site-reward reward-block">
   <button type="button" class="site-reward-open" data-modal-open="reward-hub-modal" aria-controls="reward-hub-modal" aria-expanded="false">
     <i class="fa fa-heart" aria-hidden="true"></i> 赞赏支持
   </button>
 
-  <div class="site-reward-modal" id="reward-hub-modal" aria-hidden="true">
-    <div class="site-reward-mask" data-modal-close></div>
-    <div class="site-reward-panel" role="dialog" aria-modal="true" aria-labelledby="reward-hub-title">
-      <button type="button" class="site-reward-close" data-modal-close aria-label="关闭赞赏弹窗">×</button>
-      <h3 id="reward-hub-title">赞赏支持</h3>
+  <div class="site-reward-modal reward-hub-popover no-lock" id="reward-hub-modal" aria-hidden="true">
+    <div class="site-reward-panel reward-hub-panel" role="dialog" aria-modal="true" aria-labelledby="reward-hub-title">
       <div class="reward-choice-grid">
         <button type="button" class="site-reward-open choice-open" data-modal-open="alipay-reward-modal"><i class="fab fa-alipay" aria-hidden="true"></i> 支付宝</button>
         <button type="button" class="site-reward-open choice-open" data-modal-open="wechat-pay-reward-modal"><i class="fab fa-weixin" aria-hidden="true"></i> 微信支付</button>
@@ -128,11 +125,18 @@ comments: false
     modals.forEach(closeModal);
     modal.classList.add('active');
     modal.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
+    if (!modal.classList.contains('no-lock')) {
+      document.body.style.overflow = 'hidden';
+    }
   }
 
   document.querySelectorAll('[data-modal-open]').forEach(function (button) {
     button.addEventListener('click', function () {
+      var modal = document.getElementById(button.dataset.modalOpen);
+      if (modal && modal.classList.contains('active')) {
+        closeModal(modal);
+        return;
+      }
       openModal(button.dataset.modalOpen);
     });
   });

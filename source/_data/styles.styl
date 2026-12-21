@@ -109,6 +109,25 @@ html
   margin: 18px 0;
   text-align: center;
 
+.reward-block
+  position: relative;
+  display: inline-block;
+
+.reward-hub-popover
+  position: absolute;
+  inset: auto;
+  bottom: calc(100% + 2px);
+  left: 50%;
+  z-index: 900;
+  padding: 0;
+  transform: translateX(-50%);
+
+.reward-hub-panel
+  width: auto;
+  padding: 10px 12px;
+  border-radius: 16px;
+  transform: translateY(4px) scale(0.96);
+
 .site-reward-open
   display: inline-flex;
   align-items: center;
@@ -245,6 +264,7 @@ html
   width: 252px;
   max-width: 78vw;
   padding: 20px 16px 18px;
+  transform: translateY(6px) scale(0.96);
 
 .compact .site-reward-qrs figure
   width: 150px;
@@ -262,8 +282,8 @@ html
 .reward-choice-grid
   display: flex;
   justify-content: center;
-  gap: 12px;
-  margin-top: 8px;
+  gap: 10px;
+  margin-top: 0;
 
 .choice-open
   width: auto;
