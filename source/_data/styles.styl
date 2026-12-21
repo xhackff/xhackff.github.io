@@ -78,19 +78,91 @@ code, pre, .highlight
 .links-of-author-item a
   border-radius: 10px;
 
-.reward-qrs
+.site-reward
+  margin: 18px 0;
+  text-align: center;
+
+.site-reward-open
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 22px;
+  border: 1px solid #39ff88;
+  border-radius: 12px;
+  background: rgba(57, 255, 136, 0.12);
+  color: #39ff88;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
+
+.site-reward-open:hover
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 8px 22px rgba(57, 255, 136, 0.22);
+
+.site-reward-modal
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.24s ease, visibility 0.24s ease;
+
+.site-reward-modal.active
+  opacity: 1;
+  visibility: visible;
+
+.site-reward-mask
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.62);
+
+.site-reward-panel
+  position: relative;
+  width: min(520px, 92vw);
+  padding: 28px 24px 24px;
+  border-radius: 18px;
+  background: #121815;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.42);
+  transform: translateY(12px) scale(0.94);
+  transition: transform 0.24s ease;
+
+.site-reward-modal.active .site-reward-panel
+  transform: translateY(0) scale(1);
+
+.site-reward-close
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: inherit;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+
+.site-reward-panel h3
+  margin: 0 0 18px;
+  text-align: center;
+
+.site-reward-qrs
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 24px;
-  margin: 18px 0;
+  gap: 22px;
 
-.reward-qrs figure
+.site-reward-qrs figure
   margin: 0;
-  width: min(280px, 45%);
+  width: min(210px, 42%);
   text-align: center;
 
-.reward-qrs img
+.site-reward-qrs img
   display: block;
   width: 100%;
   height: auto;
@@ -98,6 +170,12 @@ code, pre, .highlight
   border-radius: 12px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
 
-.reward-qrs figcaption
+.site-reward-qrs figcaption
   margin-top: 10px;
   font-weight: 600;
+
+@media (prefers-reduced-motion: reduce)
+  .site-reward-open,
+  .site-reward-modal,
+  .site-reward-panel
+    transition: none;
