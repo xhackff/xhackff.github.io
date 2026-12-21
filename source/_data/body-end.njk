@@ -1,1 +1,5 @@
+<script src="/js/responsive.js" defer></script>
 <script src="/js/direct-share.js" defer></script>
+{% if page.comments !== false and page.layout === 'post' %}
+<script src="/js/giscus.js" defer></script>
+{% endif %}

@@ -81,6 +81,20 @@ code, pre, .highlight
 html
   scroll-behavior: smooth;
 
+body
+  overflow-x: clip
+  line-height: 1.7
+
+img, video
+  max-width: 100%
+  height: auto
+
+pre, .highlight
+  overflow-x: auto
+
+table
+  max-width: 100%
+
 .about-nav
   display: flex;
   flex-wrap: wrap;
@@ -111,31 +125,38 @@ html
 
 .reward-block
   position: relative;
-  display: inline-block;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: 100%;
+  text-align: center;
 
-.reward-hub-popover
-  position: absolute;
+.reward-hub-popover,
+.reward-qr-popover
+  position: static;
   inset: auto;
-  bottom: calc(100% + 2px);
-  left: 50%;
   z-index: 900;
+  display: none;
+  width: 230px;
+  max-width: 86vw;
+  margin: 0 0 2px;
   padding: 0;
-  transform: translateX(-50%);
+
+.reward-hub-popover.active,
+.reward-qr-popover.active
+  display: block;
 
 .reward-hub-panel
-  width: auto;
-  padding: 10px 12px;
+  flex: 0 0 210px;
+  width: 210px;
+  max-width: 86vw;
+  padding: 10px;
   border-radius: 16px;
   transform: translateY(4px) scale(0.96);
 
 .reward-qr-popover
-  position: absolute;
-  inset: auto;
-  left: 50%;
-  top: calc(100% + 2px);
-  z-index: 900;
-  padding: 0;
-  transform: translateX(-50%);
+  width: 252px;
 
 .site-reward-open
   display: inline-flex;
@@ -270,8 +291,9 @@ html
   transform: scale(0.94);
 
 .site-reward-panel.compact
-  width: 252px;
-  max-width: 78vw;
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: 252px;
   padding: 20px 16px 18px;
   transform: translateY(6px) scale(0.96);
 
@@ -281,25 +303,54 @@ html
 
 .compact .site-reward-qrs img
   width: 150px;
-  max-width: 62vw;
-  max-height: 210px;
+  max-width: 58vw;
+  max-height: 200px;
   height: auto;
   margin: 0 auto;
   border-radius: 10px;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
 
 .reward-choice-grid
-  display: flex;
-  justify-content: center;
-  gap: 10px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
   margin-top: 0;
 
 .choice-open
-  width: auto;
-  padding: 10px 14px;
-  border-radius: 999px;
-  white-space: nowrap;
+  width: 100%;
+  min-width: 0;
+  justify-content: center;
+  padding: 10px 6px;
+  border-radius: 12px;
+  white-space: normal;
   font-size: 14px;
+
+.site-reward-modal.reward-hub-popover,
+.site-reward-modal.reward-qr-popover
+  position: static;
+  inset: auto;
+  z-index: 900;
+  display: none;
+  margin: 0 0 2px;
+  padding: 0;
+
+.site-reward-modal.reward-hub-popover
+  width: 230px;
+  max-width: 86vw;
+
+.site-reward-modal.reward-qr-popover
+  width: 252px;
+  max-width: 86vw;
+
+.site-reward-modal.reward-hub-popover.active,
+.site-reward-modal.reward-qr-popover.active
+  display: block;
+
+.site-reward-panel.reward-hub-panel
+  flex: 0 0 210px;
+  width: 210px;
+  max-width: 86vw;
 
 .reward-back
   display: block;
@@ -322,6 +373,13 @@ html
   text-decoration: none;
   transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
 
+.giscus-comment
+  margin-top: 60px;
+  overflow-x: auto;
+
+.giscus-comment iframe
+  max-width: 100%;
+
 .share-toast
   position: fixed;
   left: 50%;
@@ -341,12 +399,30 @@ html
   visibility: visible;
   transform: translateX(-50%) translateY(0) scale(1);
 
-@media (max-width: 768px)
+@media (max-width: 480px)
+  body
+    font-size: 15px
+
+  .main-inner
+    padding: 8px
+
+  .post-block,
+  .comments
+    padding: 14px 12px
+
+  .site-title
+    font-size: 1.25em
+
+  .site-subtitle
+    margin: 6px 8px 0
+
   .about-nav
     gap: 8px
     margin: 12px 0 16px
 
   .about-nav a
+    flex: 1 1 auto
+    justify-content: center
     padding: 8px 12px
     font-size: 14px
 
@@ -366,33 +442,28 @@ html
     justify-content: center
 
   .reward-block
-    display: block
     width: 100%
 
   .reward-hub-popover,
   .reward-qr-popover
-    width: max-content
     max-width: 86vw
 
   .reward-hub-panel
-    width: max-content
-    max-width: 86vw
-    padding: 10px
+    width: 100%
 
   .reward-choice-grid
-    flex-wrap: wrap
     gap: 8px
 
   .choice-open
-    flex: 1 1 auto
-    min-width: 92px
-    padding: 10px 12px
+    padding: 10px 6px
 
   .site-reward-modal
     padding: 12px
 
   .site-reward-panel.compact
-    width: min(252px, 84vw)
+    width: 100%
+
+  .site-reward-panel.compact
     padding: 18px 14px 16px
 
   .compact .site-reward-qrs figure,
@@ -406,10 +477,61 @@ html
     justify-content: center
 
   .share-domestic
-    flex: 1 1 30%
+    flex: 1 1 28%
     min-width: 64px
     padding: 8px 10px
     font-size: 13px
+
+@media (min-width: 481px) and (max-width: 767px)
+  .main-inner
+    padding: 10px
+
+  .post-block,
+  .comments
+    padding: 18px 16px
+
+  .about-nav
+    gap: 10px
+
+  .reward-block
+    width: 100%
+
+  .reward-hub-popover,
+  .reward-qr-popover
+    max-width: 86vw
+
+  .social-like
+    display: flex
+    flex-wrap: wrap
+    gap: 10px
+    justify-content: center
+
+@media (min-width: 768px) and (max-width: 1024px)
+  .main-inner
+    padding: 12px
+
+  .post-block
+    padding: 22px
+
+  .comments
+    padding: 12px 22px
+
+@media (hover: none) and (pointer: coarse)
+  .about-nav a,
+  .contact-link,
+  .choice-open,
+  .share-domestic,
+  .site-reward-open
+    min-height: 42px
+
+@media (max-height: 480px) and (orientation: landscape)
+  .site-reward-panel
+    max-height: 86vh
+    overflow-y: auto
+
+@supports (bottom: env(safe-area-inset-bottom))
+  .share-toast
+    bottom: calc(42px + env(safe-area-inset-bottom))
 
 @media (prefers-reduced-motion: reduce)
   .site-reward-open,
