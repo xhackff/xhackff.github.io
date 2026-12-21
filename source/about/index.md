@@ -20,4 +20,19 @@ comments: false
 | 抖音 | [抖音主页](https://v.douyin.com/LMD-8Xl2k-E/) |
 | GitHub | [xhackff](https://github.com/xhackff) |
 
+## 打赏支持
+
+如果文章对你有帮助，可以通过下面的收款码请作者喝杯咖啡。二维码保持完整显示，不做拉伸裁切；页面仅展示收款码，不存放支付密码或账号密钥。
+
+<div class="reward-qrs">
+  <figure>
+    <img src="/images/alipay-qr.jpg" alt="支付宝收款码">
+    <figcaption>支付宝</figcaption>
+  </figure>
+  <figure>
+    <img src="/images/wechat-qr.jpg" alt="微信支付收款码">
+    <figcaption>微信支付</figcaption>
+  </figure>
+</div>
+
 > 以上信息用于文章交流与内容反馈。请勿发送无关广告、骚扰信息或未经请求的文件。博客昵称、简介、头像、图标和联系方式统一放在站点配置与本页维护；后续替换图片时只需更新图片路径。
