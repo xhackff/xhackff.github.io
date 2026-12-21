@@ -16,9 +16,29 @@ comments: false
 | --- | --- |
 | 邮箱 | [h.acker@qq.com](mailto:h.acker@qq.com) |
 | QQ | [发起 QQ 临时会话](https://wpa.qq.com/msgrd?v=3&uin=464431062&site=qq&menu=yes)（账号：464431062） |
-| 微信 | x-i-w-ei（后续如新增微信号，可在本表继续添加一行） |
+| 微信 | x-i-w-e-i（点击下方“微信加好友”可扫码添加） |
 | 抖音 | [抖音主页](https://v.douyin.com/LMD-8Xl2k-E/) |
 | GitHub | [xhackff](https://github.com/xhackff) |
+
+<div class="site-reward contact-wechat">
+  <button type="button" class="site-reward-open" aria-controls="wechat-friend-modal" aria-expanded="false">
+    <i class="fab fa-weixin" aria-hidden="true"></i> 微信加好友
+  </button>
+
+  <div class="site-reward-modal" id="wechat-friend-modal" aria-hidden="true">
+    <div class="site-reward-mask" data-reward-close></div>
+    <div class="site-reward-panel" role="dialog" aria-modal="true" aria-labelledby="wechat-friend-title">
+      <button type="button" class="site-reward-close" data-reward-close aria-label="关闭微信好友二维码弹窗">×</button>
+      <h3 id="wechat-friend-title">微信加好友</h3>
+      <div class="site-reward-qrs">
+        <figure>
+          <img src="/images/wechat-friend-qr.jpg" alt="微信加好友二维码">
+          <figcaption>微信好友</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</div>
 
 ## 打赏支持
 
@@ -50,30 +70,31 @@ comments: false
 
 <script>
 (function () {
-  var entry = document.querySelector('.site-reward');
-  if (!entry) return;
-  var modal = entry.querySelector('.site-reward-modal');
-  var openBtn = entry.querySelector('.site-reward-open');
-  var closeEls = entry.querySelectorAll('[data-reward-close]');
+  document.querySelectorAll('.site-reward').forEach(function (entry) {
+    var modal = entry.querySelector('.site-reward-modal');
+    var openBtn = entry.querySelector('.site-reward-open');
+    var closeEls = entry.querySelectorAll('[data-reward-close]');
+    if (!modal || !openBtn) return;
 
-  function openModal() {
-    modal.classList.add('active');
-    modal.setAttribute('aria-hidden', 'false');
-    openBtn.setAttribute('aria-expanded', 'true');
-    document.body.style.overflow = 'hidden';
-  }
+    function openModal() {
+      modal.classList.add('active');
+      modal.setAttribute('aria-hidden', 'false');
+      openBtn.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+    }
 
-  function closeModal() {
-    modal.classList.remove('active');
-    modal.setAttribute('aria-hidden', 'true');
-    openBtn.setAttribute('aria-expanded', 'false');
-    document.body.style.overflow = '';
-  }
+    function closeModal() {
+      modal.classList.remove('active');
+      modal.setAttribute('aria-hidden', 'true');
+      openBtn.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
 
-  openBtn.addEventListener('click', openModal);
-  closeEls.forEach(function (el) { el.addEventListener('click', closeModal); });
-  document.addEventListener('keydown', function (event) {
-    if (event.key === 'Escape' && modal.classList.contains('active')) closeModal();
+    openBtn.addEventListener('click', openModal);
+    closeEls.forEach(function (el) { el.addEventListener('click', closeModal); });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && modal.classList.contains('active')) closeModal();
+    });
   });
 })();
 </script>
