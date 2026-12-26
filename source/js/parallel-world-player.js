@@ -81,6 +81,7 @@
     audio.addEventListener('play', () => {
       playBtn.textContent = '暂停';
       panel.classList.add('is-playing');
+      panel.classList.remove('needs-gesture');
       writeState({ playing: true, index, volume: audio.volume });
     });
 
@@ -140,8 +141,11 @@
     updateActiveSong();
     writeState({ index, volume: audio.volume });
     if (autoplay) {
-      audio.play().catch(() => {
-        playBtn.textContent = '播放';
+      audio.play().then(() => {
+        panel.classList.remove('needs-gesture');
+      }).catch(() => {
+        playBtn.textContent = '开启配乐';
+        panel.classList.add('needs-gesture');
       });
     }
   }
@@ -150,6 +154,18 @@
     if (!panel) return;
     panel.hidden = false;
     requestAnimationFrame(() => panel.classList.add('is-visible'));
+  }
+
+  function tryAutoPlay() {
+    if (!audio || !audio.src) return;
+    const playPromise = audio.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => {
+        // 浏览器拦截自动播放时，保留手动播放按钮。
+        playBtn.textContent = '开启配乐';
+        panel.classList.add('needs-gesture');
+      });
+    }
   }
 
   function hidePlayer() {
@@ -214,8 +230,12 @@
 
     playBtn.addEventListener('click', () => {
       if (!audio.src) loadSong(false);
-      if (audio.paused) audio.play().catch(() => {});
-      else audio.pause();
+      if (audio.paused) {
+        audio.play().catch(() => {});
+        panel.classList.remove('needs-gesture');
+      } else {
+        audio.pause();
+      }
     });
 
     prevBtn.addEventListener('click', () => {
@@ -236,6 +256,16 @@
     toggleBtn.addEventListener('click', () => {
       const expanded = panel.classList.toggle('expanded');
       toggleBtn.setAttribute('aria-expanded', String(expanded));
+
+      // 首次点击“平行世界配乐”本身也视为用户手势，直接尝试播放。
+      if (expanded && audio.paused) {
+        if (!audio.src) loadSong(false);
+        audio.play().then(() => {
+          panel.classList.remove('needs-gesture');
+        }).catch(() => {
+          panel.classList.add('needs-gesture');
+        });
+      }
     });
 
     document.getElementById('pwClose').addEventListener('click', () => {
@@ -264,6 +294,7 @@
         updateActiveSong();
       }
       showPlayer();
+      tryAutoPlay();
     } else {
       hidePlayer();
     }
