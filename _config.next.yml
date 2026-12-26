@@ -69,3 +69,6 @@ busuanzi_count:
 custom_file_path:
   bodyEnd: source/_data/body-end.njk
   style: source/_data/styles.styl
+
+# 开启 Pjax，使平行世界小说章节切换时背景音乐不中断
+pjax: true
