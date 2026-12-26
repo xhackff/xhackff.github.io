@@ -63,7 +63,15 @@
     audio.id = 'parallelWorldAudio';
     audio.preload = 'metadata';
     audio.volume = 0.25;
+    audio.controls = false;
+    audio.draggable = false;
+    audio.setAttribute('controlslist', 'nodownload noremoteplayback');
+    audio.setAttribute('disablepictureinpicture', '');
     document.body.appendChild(audio);
+
+    // 仅降低普通用户右键保存、拖拽保存和媒体菜单下载的可能。
+    audio.addEventListener('contextmenu', (event) => event.preventDefault());
+    audio.addEventListener('dragstart', (event) => event.preventDefault());
 
     audio.addEventListener('ended', () => {
       index = shuffleIndex(index);
@@ -189,6 +197,7 @@
           <input id="pwVolume" type="range" min="0" max="1" step="0.01" value="0.25">
         </label>
         <div class="pw-playlist" id="pwPlaylist"></div>
+        <p class="pw-notice">仅用于本站在线试听，请勿下载、转录或二次传播。</p>
       </div>
     `;
     document.body.appendChild(panel);
@@ -232,6 +241,10 @@
     document.getElementById('pwClose').addEventListener('click', () => {
       hidePlayer();
     });
+
+    // 播放器区域不提供右键菜单；不影响页面正文正常复制。
+    panel.addEventListener('contextmenu', (event) => event.preventDefault());
+    panel.addEventListener('dragstart', (event) => event.preventDefault());
   }
 
   function syncRoute() {
