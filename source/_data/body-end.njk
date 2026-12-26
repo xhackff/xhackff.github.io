@@ -1,5 +1,17 @@
 <script src="/js/responsive.js" defer></script>
 <script src="/js/direct-share.js" defer></script>
+{% if page and page.tags %}
+<script>
+  window.NOVEL_MUSIC_ACTIVE = (function () {
+    var tags = [
+      {% for tag in page.tags %}'{{ tag.name }}',{% endfor %}
+    ];
+    if (tags.indexOf('平行世界') !== -1) return 'parallel-world';
+    if (tags.indexOf('大河守歌人') !== -1) return 'dahe-song-keeper';
+    return '';
+  })();
+</script>
+{% endif %}
 <script src="/js/novel-music-config.js" defer data-pjax></script>
 <script src="/js/novel-music-player.js" defer data-pjax></script>
 {% if page.comments !== false and page.layout === 'post' %}

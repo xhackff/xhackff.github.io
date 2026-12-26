@@ -9,7 +9,8 @@ window.NOVEL_MUSIC_CONFIG = [
         '0180f8',
         'fdb9ef', 'e8d45a', '17a610', '3fbf89', '53ff87', '4dbd0c',
         'b15a3b', 'e8f84a', 'b9bc3f', '05f69a', '8101d6', 'b0a1c5',
-        '78b2b8', 'af7de3', 'f8bff0', '2c7d94', 'd91f3a', 'm8x2kp', 'tritlw'
+        '78b2b8', 'af7de3', 'f8bff0', '2c7d94', 'd91f3a', 'm8x2kp', 'tritlw',
+        'c44357'
       ],
       pathIncludes: ['/parallel-world/']
     },
@@ -30,7 +31,8 @@ window.NOVEL_MUSIC_CONFIG = [
     match: {
       slugs: [
         'l1403l',
-        'ehbvcf'
+        'ehbvcf',
+        'ima6x9'
       ],
       pathIncludes: ['/dahe-song-keeper/']
     },

@@ -34,8 +34,10 @@
     const path = window.location.pathname;
     const slugs = (config.match.slugs || []).filter(Boolean);
     const includes = (config.match.pathIncludes || []).filter(Boolean);
+    const activeId = window.NOVEL_MUSIC_ACTIVE;
     return includes.some((item) => path.includes(item)) ||
-      slugs.some((slug) => path.includes(`/${slug}/`));
+      slugs.some((slug) => path.includes(`/${slug}/`)) ||
+      (Boolean(activeId) && config.id === activeId);
   }
 
   function readState(storageKey) {
