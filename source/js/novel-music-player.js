@@ -185,14 +185,22 @@
       }
     }
 
+    function requireGesture() {
+      refs.play.textContent = '点击继续';
+      panel.classList.add('needs-gesture');
+      if (!panel.classList.contains('expanded')) {
+        panel.classList.add('expanded');
+        refs.disc.setAttribute('aria-expanded', 'true');
+      }
+    }
+
     function attemptPlay() {
       const playPromise = audio.play();
       if (playPromise && typeof playPromise.catch === 'function') {
         playPromise.then(() => {
           panel.classList.remove('needs-gesture');
         }).catch(() => {
-          refs.play.textContent = '点击继续';
-          panel.classList.add('needs-gesture');
+          requireGesture();
         });
       }
     }
@@ -486,6 +494,10 @@
       }).catch(() => {
         player.refs.play.textContent = '点击继续';
         player.panel.classList.add('needs-gesture');
+        if (!player.panel.classList.contains('expanded')) {
+          player.panel.classList.add('expanded');
+          player.refs.disc.setAttribute('aria-expanded', 'true');
+        }
       });
     }
   }
