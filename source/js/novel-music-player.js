@@ -167,18 +167,55 @@
       refs.duration.textContent = formatTime(audio.duration);
     }
 
-    function loadSong(autoplay) {
+    function saveProgress() {
+      if (!audio.src || !Number.isFinite(audio.currentTime) || audio.currentTime <= 0) return;
+      writeState(config.storageKey, {
+        index: player.index,
+        currentTime: audio.currentTime,
+        volume: audio.volume,
+        playMode: player.playMode
+      });
+    }
+
+    function restoreProgress() {
+      const saved = readState(config.storageKey);
+      const time = Number(saved.currentTime);
+      if (Number.isFinite(time) && time > 1 && audio.duration && time < audio.duration - 1) {
+        audio.currentTime = time;
+      }
+    }
+
+    function attemptPlay() {
+      const playPromise = audio.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.then(() => {
+          panel.classList.remove('needs-gesture');
+        }).catch(() => {
+          refs.play.textContent = '点击继续';
+          panel.classList.add('needs-gesture');
+        });
+      }
+    }
+
+    function loadSong(autoplay, resumeTime) {
       const song = config.songs[player.index];
       audio.src = `${config.musicBase}${song.file}`;
       updateActiveSong();
       writeState(config.storageKey, { index: player.index, volume: audio.volume });
+
+      const shouldResume = Number.isFinite(resumeTime) && resumeTime > 1;
+      if (shouldResume) {
+        const seek = () => {
+          if (Number.isFinite(audio.duration) && resumeTime < audio.duration - 1) {
+            audio.currentTime = resumeTime;
+          }
+          audio.removeEventListener('loadedmetadata', seek);
+        };
+        audio.addEventListener('loadedmetadata', seek);
+      }
+
       if (autoplay) {
-        audio.play().then(() => {
-          panel.classList.remove('needs-gesture');
-        }).catch(() => {
-          refs.play.textContent = '开启配乐';
-          panel.classList.add('needs-gesture');
-        });
+        attemptPlay();
       }
     }
 
@@ -280,8 +317,16 @@
       writeState(config.storageKey, { playing: false, index: player.index, volume: audio.volume });
     });
 
-    audio.addEventListener('loadedmetadata', updateProgress);
+    audio.addEventListener('loadedmetadata', () => {
+      updateProgress();
+      restoreProgress();
+    });
     audio.addEventListener('timeupdate', updateProgress);
+    audio.addEventListener('timeupdate', saveProgress);
+    window.addEventListener('pagehide', saveProgress);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') saveProgress();
+    });
 
     refs.play.addEventListener('click', () => {
       if (!audio.src) loadSong(false);
@@ -363,7 +408,18 @@
     requestAnimationFrame(() => player.panel.classList.add('is-visible'));
   }
 
+  function saveProgressFor(player) {
+    if (!player.audio.src || !Number.isFinite(player.audio.currentTime) || player.audio.currentTime <= 0) return;
+    writeState(player.config.storageKey, {
+      index: player.index,
+      currentTime: player.audio.currentTime,
+      volume: player.audio.volume,
+      playMode: player.playMode
+    });
+  }
+
   function hidePlayer(player) {
+    saveProgressFor(player);
     player.visible = false;
     player.panel.classList.remove('expanded', 'is-visible');
     player.panel.hidden = true;
@@ -413,18 +469,32 @@
       item.classList.toggle('active', i === player.index);
     });
 
+    const shouldResume = state.playing === true;
     if (!player.audio.src) {
       const song = matched.songs[player.index];
       player.audio.src = `${matched.musicBase}${song.file}`;
+      if (Number.isFinite(state.currentTime) && state.currentTime > 1) {
+        const seek = () => {
+          if (Number.isFinite(player.audio.duration) && state.currentTime < player.audio.duration - 1) {
+            player.audio.currentTime = state.currentTime;
+          }
+          player.audio.removeEventListener('loadedmetadata', seek);
+        };
+        player.audio.addEventListener('loadedmetadata', seek);
+      }
     }
     showPlayer(player);
 
-    const playPromise = player.audio.play();
-    if (playPromise && typeof playPromise.catch === 'function') {
-      playPromise.catch(() => {
-        player.refs.play.textContent = '开启配乐';
-        player.panel.classList.add('needs-gesture');
-      });
+    if (shouldResume) {
+      const playPromise = player.audio.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.then(() => {
+          player.panel.classList.remove('needs-gesture');
+        }).catch(() => {
+          player.refs.play.textContent = '点击继续';
+          player.panel.classList.add('needs-gesture');
+        });
+      }
     }
   }
 
