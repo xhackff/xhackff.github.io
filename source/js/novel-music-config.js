@@ -21,5 +21,30 @@ window.NOVEL_MUSIC_CONFIG = [
       { title: '岸边信吉他变奏', file: '05_riverbank-letter-guitar-variation.mp3' },
       { title: '风漫岸', file: '06_wind-across-the-riverbank.mp3' }
     ]
+  },
+  {
+    id: 'dahe-song-keeper',
+    title: '大河守歌人配乐',
+    musicBase: '/music/dahe-song-keeper/',
+    storageKey: 'novel-music-dahe-song-keeper-v1',
+    match: {
+      slugs: [
+        'l1403l',
+        'ehbvcf'
+      ],
+      pathIncludes: ['/dahe-song-keeper/']
+    },
+    songs: [
+      { title: '枯水露棺', file: '01_dry_river_coffin.mp3' },
+      { title: '棺缝回声', file: '02_echo_through_the_coffin_seam.mp3' },
+      { title: '长明灯下', file: '03_beneath_the_eternal_lamp.mp3' },
+      { title: '点香辨气', file: '04_incense_reads_the_air.mp3' },
+      { title: '墓道回音', file: '05_echoes_of_the_ancient_passage.mp3' },
+      { title: '北斗七钉', file: '06_seven_nails_of_the_northern_dipper.mp3' },
+      { title: '夜探河滩', file: '07_night_visit_to_the_riverbank.mp3' },
+      { title: '地下河倒灌', file: '08_underground_river_returns.mp3' },
+      { title: '隔河问调', file: '09_asking_the_tune_across_the_river.mp3' },
+      { title: '大河守歌', file: '10_guardian_of_the_great_river.mp3' }
+    ]
   }
 ];
