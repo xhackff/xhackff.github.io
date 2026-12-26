@@ -557,15 +557,15 @@ table
 
 .pw-player
   position: fixed
-  right: 18px
-  bottom: calc(18px + env(safe-area-inset-bottom))
+  left: 18px
+  top: calc(18px + env(safe-area-inset-top))
   z-index: 1100
   width: 286px
   max-width: calc(100% - 24px)
   color: #c8e6c9
   font-family: inherit
   opacity: 0
-  transform: translateY(14px) scale(.97)
+  transform: translateY(-10px) scale(.96)
   pointer-events: none
   transition: opacity .24s ease, transform .24s ease
 
@@ -574,39 +574,103 @@ table
   transform: translateY(0) scale(1)
   pointer-events: auto
 
-.pw-toggle
+.pw-disc
+  position: relative
+  display: block
+  width: 76px
+  height: 76px
+  padding: 0
+  border: 0
+  border-radius: 50%
+  background: transparent
+  cursor: grab
+  touch-action: none
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .42))
+  transition: transform .18s ease
+
+.pw-disc:hover
+  transform: scale(1.04)
+
+.pw-player.dragging .pw-disc
+  cursor: grabbing
+  transform: scale(1.06)
+
+.pw-record
+  position: absolute
+  inset: 0
+  display: block
+  border-radius: 50%
+  background:
+    radial-gradient(circle at center, #202520 0 17%, #080a08 18% 22%, #151915 23% 25%, #080a08 26% 100%),
+    repeating-radial-gradient(circle, #0b0d0b 0 2px, #171b17 2px 4px)
+  border: 1px solid rgba(57, 255, 136, .18)
+  animation: pw-spin 7s linear infinite
+  animation-play-state: paused
+
+.pw-player.is-playing .pw-record
+  animation-play-state: running
+
+.pw-record-label
+  position: absolute
+  left: 50%
+  top: 50%
   display: flex
   align-items: center
-  gap: 8px
-  width: 100%
-  padding: 10px 14px
-  border: 1px solid #1f3a28
-  border-radius: 999px
-  background: rgba(17, 22, 18, .94)
-  box-shadow: 0 10px 30px rgba(0, 0, 0, .34)
-  color: #39ff88
-  font: inherit
-  cursor: pointer
-  backdrop-filter: blur(10px)
-
-.pw-note
-  display: inline-flex
-  align-items: center
   justify-content: center
-  width: 24px
-  height: 24px
+  width: 30px
+  height: 30px
   border-radius: 50%
-  background: rgba(57, 255, 136, .12)
-  font-size: 15px
+  background: linear-gradient(135deg, #39ff88, #14834a)
+  color: #07110a
+  transform: translate(-50%, -50%)
 
-.pw-toggle-text
-  font-size: 14px
-  font-weight: 700
-  letter-spacing: .03em
+.pw-record-mark
+  font-size: 15px
+  font-weight: 900
+
+.pw-tonearm
+  position: absolute
+  z-index: 2
+  right: -8px
+  top: -10px
+  width: 42px
+  height: 42px
+  transform-origin: 80% 18%
+  transform: rotate(-34deg)
+  transition: transform .32s cubic-bezier(.2, .8, .2, 1)
+
+.pw-tonearm::before
+  content: ''
+  position: absolute
+  left: 8px
+  top: 5px
+  width: 4px
+  height: 31px
+  border-radius: 4px
+  background: linear-gradient(180deg, #d8e6d9, #7f9b86)
+  box-shadow: 0 2px 5px rgba(0, 0, 0, .45)
+
+.pw-tonearm::after
+  content: ''
+  position: absolute
+  left: 4px
+  top: 31px
+  width: 12px
+  height: 8px
+  border-radius: 3px
+  background: #b9c9bd
+  transform: rotate(18deg)
+
+.pw-player.is-playing .pw-tonearm
+  transform: rotate(-12deg)
+
+@keyframes pw-spin
+  to
+    transform: rotate(360deg)
 
 .pw-body
   display: none
-  margin-top: 8px
+  margin-top: 12px
   padding: 14px
   border: 1px solid #1f3a28
   border-radius: 16px
@@ -652,8 +716,8 @@ table
 
 .pw-controls
   display: grid
-  grid-template-columns: 42px 1fr 42px
-  gap: 8px
+  grid-template-columns: 38px 38px 1fr 38px
+  gap: 7px
   align-items: center
 
 .pw-controls button
@@ -669,6 +733,13 @@ table
 .pw-controls button:hover
   background: rgba(57, 255, 136, .16)
   transform: translateY(-1px)
+
+.pw-controls #pwMode
+  font-size: 15px
+
+.pw-controls #pwMode.is-active
+  border-color: rgba(57, 255, 136, .42)
+  background: rgba(57, 255, 136, .16)
 
 .pw-controls button:active
   transform: scale(.96)
@@ -738,10 +809,14 @@ table
 
 @media (max-width: 480px)
   .pw-player
-    right: 12px
-    bottom: calc(12px + env(safe-area-inset-bottom))
+    left: 12px
+    top: calc(12px + env(safe-area-inset-top))
     width: 286px
     max-width: calc(100% - 24px)
+
+  .pw-disc
+    width: 64px
+    height: 64px
 
   .pw-body
     max-height: 62vh
@@ -749,8 +824,10 @@ table
 
 @media (prefers-reduced-motion: reduce)
   .pw-player,
-  .pw-toggle,
-  .pw-controls button,
-  .pw-player.is-playing .pw-note
+  .pw-disc,
+  .pw-tonearm,
+  .pw-controls button
     transition: none
+
+  .pw-record
     animation: none
