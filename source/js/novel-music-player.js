@@ -331,8 +331,7 @@
     refs.play.addEventListener('click', () => {
       if (!audio.src) loadSong(false);
       if (audio.paused) {
-        audio.play().catch(() => {});
-        panel.classList.remove('needs-gesture');
+        attemptPlay();
       } else {
         audio.pause();
       }
@@ -375,11 +374,7 @@
       refs.disc.setAttribute('aria-expanded', String(expanded));
       if (expanded && audio.paused) {
         if (!audio.src) loadSong(false);
-        audio.play().then(() => {
-          panel.classList.remove('needs-gesture');
-        }).catch(() => {
-          panel.classList.add('needs-gesture');
-        });
+        attemptPlay();
       }
     });
 
@@ -469,7 +464,6 @@
       item.classList.toggle('active', i === player.index);
     });
 
-    const shouldResume = state.playing === true;
     if (!player.audio.src) {
       const song = matched.songs[player.index];
       player.audio.src = `${matched.musicBase}${song.file}`;
@@ -485,16 +479,14 @@
     }
     showPlayer(player);
 
-    if (shouldResume) {
-      const playPromise = player.audio.play();
-      if (playPromise && typeof playPromise.catch === 'function') {
-        playPromise.then(() => {
-          player.panel.classList.remove('needs-gesture');
-        }).catch(() => {
-          player.refs.play.textContent = '点击继续';
-          player.panel.classList.add('needs-gesture');
-        });
-      }
+    const playPromise = player.audio.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.then(() => {
+        player.panel.classList.remove('needs-gesture');
+      }).catch(() => {
+        player.refs.play.textContent = '点击继续';
+        player.panel.classList.add('needs-gesture');
+      });
     }
   }
 
