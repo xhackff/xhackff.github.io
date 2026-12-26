@@ -6,7 +6,7 @@
     title: '小说配乐',
     musicBase: '/music/',
     storageKey: 'novel-music-player-v1',
-    match: { slugs: [], pathIncludes: [] },
+    match: { slugs: [], pathIncludes: [], tags: [] },
     songs: []
   };
 
@@ -26,18 +26,36 @@
     return configs
       .filter((config) => config && Array.isArray(config.songs) && config.songs.length)
       .map((config) => Object.assign({}, DEFAULT_CONFIG, config, {
-        match: Object.assign({ slugs: [], pathIncludes: [] }, config.match || {})
+        match: Object.assign({ slugs: [], pathIncludes: [], tags: [] }, config.match || {})
       }));
   }
 
-  function matchesConfig(config) {
+  function getPageTags() {
+    const tags = new Set();
+    document.querySelectorAll('.post-tags a[href*="/tags/"], .post-tags a[rel="tag"]').forEach((element) => {
+      const tag = (element.textContent || '').replace(/^#\s*/, '').trim();
+      if (tag) tags.add(tag);
+    });
+    return Array.from(tags);
+  }
+
+  function detectActiveId(configs, pageTags) {
+    const matchedByTag = configs.find((config) =>
+      (config.match.tags || []).some((tag) => pageTags.includes(tag))
+    );
+    return matchedByTag ? matchedByTag.id : '';
+  }
+
+  function matchesConfig(config, context) {
     const path = window.location.pathname;
     const slugs = (config.match.slugs || []).filter(Boolean);
     const includes = (config.match.pathIncludes || []).filter(Boolean);
-    const activeId = window.NOVEL_MUSIC_ACTIVE;
+    const activeId = context.activeId || '';
+    const pageTags = context.pageTags || [];
     return includes.some((item) => path.includes(item)) ||
       slugs.some((slug) => path.includes(`/${slug}/`)) ||
-      (Boolean(activeId) && config.id === activeId);
+      (Boolean(activeId) && config.id === activeId) ||
+      (config.match.tags || []).some((tag) => pageTags.includes(tag));
   }
 
   function readState(storageKey) {
@@ -436,7 +454,11 @@
 
   function syncRoute() {
     const configs = getConfigs();
-    const matched = configs.find(matchesConfig);
+    const pageTags = getPageTags();
+    const activeId = detectActiveId(configs, pageTags);
+    window.NOVEL_MUSIC_ACTIVE = activeId;
+    const context = { activeId, pageTags };
+    const matched = configs.find((config) => matchesConfig(config, context));
 
     players.forEach((player, id) => {
       if (!matched || player.config.id !== matched.id) hidePlayer(player);

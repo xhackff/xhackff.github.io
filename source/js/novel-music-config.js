@@ -12,7 +12,8 @@ window.NOVEL_MUSIC_CONFIG = [
         '78b2b8', 'af7de3', 'f8bff0', '2c7d94', 'd91f3a', 'm8x2kp', 'tritlw',
         'c44357'
       ],
-      pathIncludes: ['/parallel-world/']
+      pathIncludes: ['/parallel-world/'],
+      tags: ['平行世界']
     },
     songs: [
       { title: '风来的时候', file: '01_when-the-wind-comes.mp3' },
@@ -34,7 +35,8 @@ window.NOVEL_MUSIC_CONFIG = [
         'ehbvcf',
         'ima6x9'
       ],
-      pathIncludes: ['/dahe-song-keeper/']
+      pathIncludes: ['/dahe-song-keeper/'],
+      tags: ['大河守歌人']
     },
     songs: [
       { title: '枯水露棺', file: '01_dry_river_coffin.mp3' },
